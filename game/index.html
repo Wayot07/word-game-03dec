@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Echo Words — the word game that talks back</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- Title + how to play: the first thing a player sees, and the cover shot. -->
+  <section class="screen" id="screen-title">
+    <p class="kicker">A WORD GAME WITH A TWIST</p>
+    <h1>ECHO<br>WORDS</h1>
+    <p class="tagline">Every answer must <b>echo</b> the prompt word: start with its first letter, end with its last.</p>
+    <div class="example">TIGER &rarr; <b>TOWER</b> &middot; <b>TAILOR</b> &middot; <b>TIMBER</b> — all start with T, all end with R.</div>
+    <button id="start-btn" class="btn btn-big">▶ Start playing</button>
+    <button id="how-btn" class="btn btn-ghost">How to play</button>
+    <div id="how-panel" class="panel">
+      <h2>How to play</h2>
+      <ul>
+        <li><b>The twist:</b> each round shows one prompt word. Your words must echo it — same first letter, same last letter. Longer echoes score more.</li>
+        <li><b>Bonus letter:</b> any echo containing the round's bonus letter scores double. Watch for the gold ★.</li>
+        <li><b>3 rounds, 60 seconds each.</b> Beat the target score to win the round. Three rounds, three new prompts.</li>
+        <li><b>Controls:</b> type your word, press <b>Enter</b> (or click Submit). Every guess gets instant feedback — why it counted, or why it didn't.</li>
+        <li><b>Rules:</b> words must be 3+ letters, in our word list, and each echo counts once per round.</li>
+      </ul>
+    </div>
+    <p id="best-line" class="best-line">Your first game — find your first echo.</p>
+  </section>
+
+  <!-- A round in progress. -->
+  <section class="screen" id="screen-play" hidden>
+    <div class="play-head">
+      <span id="round-label" class="round-label">ROUND 1 OF 3</span>
+      <span class="score-line">SCORE <b id="score-now">0</b> / TARGET <b id="score-target">120</b></span>
+      <span class="time-line">⏱ <b id="time-left">60s</b></span>
+    </div>
+    <div class="time-bar"><div id="time-fill"></div></div>
+    <p class="prompt-label">ECHO THIS WORD</p>
+    <p class="prompt-word" id="prompt-word">TIGER</p>
+    <p id="prompt-blurb" class="prompt-blurb">Warm up: T … R echoes are everywhere.</p>
+    <p class="bonus-line">★ Bonus letter <b id="bonus-letter">A</b> — echoes with it score double!</p>
+    <div class="guess-row">
+      <input id="guess-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="14" placeholder="T … R">
+      <button id="submit-btn" class="btn">Submit ⏎</button>
+    </div>
+    <p id="feedback" class="feedback feedback-info">Type a word that starts with T and ends with R, then press Enter.</p>
+    <div class="found-head">FOUND ECHOES (<span id="found-count">0</span>)</div>
+    <div id="found-list" class="found-list"><p class="empty">No echoes yet — your first one goes here.</p></div>
+    <button id="end-round-btn" class="btn btn-ghost">End round early</button>
+  </section>
+
+  <!-- End of a round. -->
+  <section class="screen" id="screen-round-end" hidden>
+    <p id="round-result" class="result result-win">ROUND WON!</p>
+    <p id="round-summary" class="summary">Round 1: 0 points from 0 echoes — target was 120.</p>
+    <p id="round-best" class="summary">No echo found this round.</p>
+    <div id="round-echoes" class="found-list"></div>
+    <p id="total-so-far" class="summary">Total so far: 0 points</p>
+    <button id="next-round-btn" class="btn btn-big">Next round</button>
+  </section>
+
+  <!-- End of the game. -->
+  <section class="screen" id="screen-final" hidden>
+    <p class="kicker">GAME OVER</p>
+    <h2 id="final-grade" class="grade">ECHO ROOKIE</h2>
+    <p id="final-total" class="final-total">0 points</p>
+    <p id="final-rounds" class="summary">You won 0 of 3 rounds.</p>
+    <p id="final-best" class="summary">No echo found.</p>
+    <div id="final-echoes" class="found-list"></div>
+    <button id="again-btn" class="btn btn-big">↻ Play again</button>
+    <button id="title-btn" class="btn btn-ghost">Back to title</button>
+  </section>
+
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
